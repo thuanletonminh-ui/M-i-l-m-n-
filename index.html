@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Góc nhỏ của mình</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f6f7f9; --card:#ffffff; --text:#1f2430; --muted:#6b7280; --line:#e5e7eb;
+  --accent:#e0457b; --accent-soft:#fde4ee; --in-bg:#fff1f5; --in-text:#4a1f33;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#14161b; --card:#1c1f26; --text:#eceef2; --muted:#9aa1ae; --line:#2b2f38;
+    --accent:#ff6b9d; --accent-soft:#3a1f2b; --in-bg:#1d1219; --in-text:#fbe4ee;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14161b; --card:#1c1f26; --text:#eceef2; --muted:#9aa1ae; --line:#2b2f38;
+  --accent:#ff6b9d; --accent-soft:#3a1f2b; --in-bg:#1d1219; --in-text:#fbe4ee;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.6;min-height:100vh}
+.hidden{display:none!important}
+
+/* ===== NGOÀI: trang bình thường ===== */
+#outer{max-width:640px;margin:0 auto;padding:48px 20px 64px;transition:opacity .6s,transform .6s}
+#outer.leave{opacity:0;transform:translateY(-12px)}
+h1{font-size:28px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 8px}
+.card ul{margin:0;padding-left:20px;color:var(--muted)}
+.card p{margin:0;color:var(--muted)}
+.lock{margin-top:28px;border-style:dashed}
+.lock h2{display:flex;align-items:center;gap:8px}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+input{flex:1;min-width:120px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;letter-spacing:.3em;text-align:center}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 20px;font-weight:600;background:var(--accent);color:#fff;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--accent)}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ===== TRONG: lời tỏ tình ===== */
+#inner{position:fixed;inset:0;overflow-y:auto;background:var(--in-bg);color:var(--in-text);
+  padding:calc(40px + env(safe-area-inset-top,0px)) 22px calc(40px + env(safe-area-inset-bottom,0px));
+  display:flex;justify-content:center;align-items:flex-start;opacity:0;transition:opacity 1s}
+#inner.show{opacity:1}
+.wrap{position:relative;z-index:2;max-width:520px;width:100%;margin:auto 0}
+.line{font-size:19px;margin:0 0 18px;opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s}
+.line.in{opacity:1;transform:none}
+.line.big{font-size:26px;font-weight:700;color:var(--accent);line-height:1.4}
+.line.soft{font-size:16px;opacity:0}
+.line.soft.in{opacity:.85}
+.choices{display:flex;flex-direction:column;gap:12px;margin-top:26px;opacity:0;transition:opacity .9s}
+.choices.in{opacity:1}
+.choices button{padding:14px 20px;font-size:16px}
+.choices .yes{background:var(--accent)}
+.choices .friend{background:transparent;color:var(--in-text);border:1.5px solid var(--accent)}
+#answer{margin-top:24px;font-size:19px;font-weight:600;color:var(--accent);line-height:1.5}
+.heart{position:fixed;bottom:-30px;z-index:1;pointer-events:none;animation:floatUp linear forwards;opacity:.7}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.line,.choices,#outer,#inner{transition:none}.heart{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== NGOÀI ===== -->
+<main id="outer">
+  <h1>Góc nhỏ của mình 🌿</h1>
+  <p class="sub">Vài dòng ghi chú, nhạc hay nghe và mấy thứ linh tinh.</p>
+
+  <div class="card">
+    <h2>📚 Đang đọc dở</h2>
+    <ul><li>Một cuốn sách về thói quen nhỏ</li><li>Vài bài viết lưu từ tuần trước</li></ul>
+  </div>
+  <div class="card">
+    <h2>🎧 Nhạc dạo này</h2>
+    <p>Toàn nhạc nhẹ nhàng, nghe lúc học bài hoặc đi ngủ.</p>
+  </div>
+  <div class="card">
+    <h2>📝 Ghi chú</h2>
+    <p>Hôm nay trời đẹp, nhớ uống đủ nước nha.</p>
+  </div>
+
+  <div class="card lock">
+    <h2>🔒 Khu vực riêng tư</h2>
+    <p>Nhập mã để vào xem nha.</p>
+    <div class="row">
+      <input id="code" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" aria-label="Nhập mã">
+      <button id="go">Vào</button>
+    </div>
+    <div id="msg" role="status"></div>
+  </div>
+</main>
+
+<!-- ===== TRONG ===== -->
+<section id="inner" class="hidden" aria-live="polite">
+  <div class="wrap">
+    <p class="line">Ê bà.</p>
+    <p class="line">Tui có chuyện muốn nói với bà lâu rồi á.</p>
+    <p class="line big">Thật ra… tui thích bà lâu rồi.</p>
+    <p class="line">Lâu tới mức tui cũng không nhớ nổi là từ lúc nào luôn.</p>
+    <p class="line">Mỗi lần nói chuyện với bà là tui vui hẳn lên. Mà tui cứ không dám nói, vì sợ nói ra rồi tụi mình mất cái sự thoải mái này.</p>
+    <p class="line">Nhưng giữ hoài trong bụng cũng mệt, nên giờ tui nói luôn nha.</p>
+    <p class="line big">Tui thích bà. Bà cho tui một cơ hội để thương bà nha?</p>
+    <p class="line soft">Còn nếu bà chưa nghĩ vậy cũng không sao hết, tui với bà vẫn là bạn như cũ nha. Tui hứa không kỳ cục đâu.</p>
+
+    <div class="choices" id="choices">
+      <button class="yes" id="yes">💗 Ừ, mình thử xem sao</button>
+      <button class="friend" id="friend">🤝 Mình vẫn là bạn nha</button>
+    </div>
+    <div id="answer"></div>
+  </div>
+</section>
+
+<script>
+/* ====== TÙY CHỈNH ====== */
+const PASSCODE = "1147";   // mật mã vào trang
+/* ======================= */
+
+const $ = id => document.getElementById(id);
+const outer = $('outer'), inner = $('inner'), code = $('code'), msg = $('msg');
+let fails = 0, heartTimer = null;
+
+function tryEnter(){
+  if (code.value.trim() === PASSCODE){
+    msg.textContent = '';
+    outer.classList.add('leave');
+    setTimeout(() => {
+      outer.classList.add('hidden');
+      inner.classList.remove('hidden');
+      requestAnimationFrame(() => inner.classList.add('show'));
+      startStory();
+    }, 600);
+  } else {
+    fails++;
+    code.classList.remove('shake'); void code.offsetWidth; code.classList.add('shake');
+    msg.textContent = fails >= 3 ? 'Sai rồi nha 😄 Gợi ý: hỏi người gửi link cho bà á.' : 'Mã chưa đúng, thử lại nha.';
+    code.value = ''; code.focus();
+  }
+}
+$('go').addEventListener('click', tryEnter);
+code.addEventListener('keydown', e => { if (e.key === 'Enter') tryEnter(); });
+
+function startStory(){
+  const items = [...document.querySelectorAll('.wrap .line'), $('choices')];
+  items.forEach((el, i) => setTimeout(() => el.classList.add('in'), 900 + i * 1700));
+  heartTimer = setInterval(() => spawnHeart(), 900);
+}
+
+function spawnHeart(burst){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.textContent = ['💗','💖','💕','🌸'][Math.floor(Math.random()*4)];
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = (14 + Math.random()*22) + 'px';
+  h.style.animationDuration = (burst ? 2.5 + Math.random()*2 : 6 + Math.random()*5) + 's';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 12000);
+}
+
+function lockChoices(){ $('yes').disabled = true; $('friend').disabled = true; }
+
+$('yes').addEventListener('click', () => {
+  lockChoices();
+  $('answer').textContent = 'Tui vui quá trời luôn á 🥹💗 Cảm ơn bà nha. Nhắn tui liền đi!';
+  for (let i = 0; i < 40; i++) setTimeout(() => spawnHeart(true), i * 60);
+});
+$('friend').addEventListener('click', () => {
+  lockChoices();
+  $('answer').textContent = 'Ok, cảm ơn bà đã đọc hết và nói thật với tui nha 🤍 Tụi mình vẫn là bạn như cũ, không có gì thay đổi hết.';
+  clearInterval(heartTimer);
+});
+</script>
+</body>
+</html>
